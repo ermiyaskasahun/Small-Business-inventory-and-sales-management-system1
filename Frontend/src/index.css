@@ -1,0 +1,6 @@
+/* SBISMS global stylesheet — imports the design system */
+@import "./styles/global.css";
+@import "./styles/layout.css";
+@import "./styles/login.css";
+@import "./styles/dashboard.css";
+@import "./styles/products.css";

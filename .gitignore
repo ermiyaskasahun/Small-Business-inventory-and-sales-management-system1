@@ -1,0 +1,24 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Java and Maven
+Backend/target/
+*.class
+
+# React
+Frontend/node_modules/
+Frontend/dist/
+Frontend/build/
+
+# Environment variables and passwords
+.env
+.env.local
+application-secrets.properties
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

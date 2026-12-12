@@ -1,0 +1,483 @@
+/* ============================================================
+   Authentication: Luminous Colorful 3D Glass Stage (Login & Reset)
+   ============================================================ */
+
+.auth-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    background: #f8fafc;
+    overflow-x: hidden;
+}
+
+.login-page {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(1000px 620px at 10% 8%, rgba(165, 180, 252, 0.55), transparent 62%),
+        radial-gradient(900px 580px at 88% 14%, rgba(103, 232, 249, 0.48), transparent 60%),
+        radial-gradient(920px 600px at 78% 92%, rgba(167, 243, 208, 0.5), transparent 62%),
+        radial-gradient(760px 500px at 18% 88%, rgba(221, 214, 254, 0.55), transparent 60%),
+        linear-gradient(155deg, #f8fafc 0%, #eff6ff 48%, #f0fdfa 100%);
+}
+.login-page.centered {
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+    padding: 32px 20px;
+}
+
+/* Ambient 3D background grid & pastel light orbs */
+.login-bg-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    perspective: 900px;
+    z-index: 0;
+}
+
+.login-grid-floor {
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    bottom: -35%;
+    height: 75%;
+    background-image:
+        linear-gradient(to right, rgba(79, 70, 229, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.09) 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: rotateX(68deg);
+    transform-origin: center bottom;
+    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 10%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 10%, transparent 72%);
+}
+
+.login-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(64px);
+    opacity: 0.72;
+    animation: orbDrift 14s ease-in-out infinite;
+}
+.login-orb-1 {
+    width: 400px;
+    height: 400px;
+    top: -110px;
+    left: -70px;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.45), transparent 70%);
+}
+.login-orb-2 {
+    width: 360px;
+    height: 360px;
+    bottom: -90px;
+    right: 10%;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.42), transparent 70%);
+    animation-delay: -5s;
+}
+.login-orb-3 {
+    width: 280px;
+    height: 280px;
+    top: 34%;
+    left: 42%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.36), transparent 70%);
+    animation-delay: -9s;
+}
+
+/* ---------- Hero side ---------- */
+
+.login-hero {
+    position: relative;
+    z-index: 1;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 44px;
+}
+.hero-inner {
+    max-width: 540px;
+    width: 100%;
+    animation: cardRise3d 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.hero-logo-3d {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4 70%, #10b981);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 14px 30px -6px rgba(79, 70, 229, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transform: perspective(600px) rotateY(-8deg) rotateX(6deg);
+    transition: transform 0.3s ease;
+}
+.hero-brand:hover .hero-logo-3d {
+    transform: perspective(600px) rotateY(4deg) rotateX(-4deg) scale(1.04);
+}
+.hero-brand h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 1px;
+    background: linear-gradient(110deg, #1e1b4b, #4f46e5 55%, #0891b2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.hero-brand p {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.login-hero h2 {
+    font-size: 26px;
+    color: #0f172a;
+    margin-bottom: 10px;
+    line-height: 1.28;
+}
+.hero-sub {
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* Interactive 3D Isometric Product & POS Showcase */
+.hero-3d-scene {
+    position: relative;
+    margin: 28px 0 24px;
+    height: 202px;
+    perspective: 1100px;
+}
+
+.hero-3d-rig {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--hero-rx, 8deg)) rotateY(var(--hero-ry, -12deg));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iso-card {
+    position: absolute;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+        0 20px 44px -12px rgba(15, 23, 42, 0.14),
+        0 10px 24px -8px rgba(79, 70, 229, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.iso-main {
+    left: 14px;
+    top: 20px;
+    width: 312px;
+    padding: 16px 18px;
+    --tz: 26px;
+    transform: translateZ(var(--tz));
+    animation: float3dSlow 6.5s ease-in-out infinite;
+}
+.iso-main-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+}
+.iso-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 700;
+    font-size: 10.5px;
+}
+.iso-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+.iso-metric-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.iso-metric-row strong {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+}
+.iso-metric-row span {
+    font-size: 12px;
+    color: #059669;
+    font-weight: 700;
+}
+.iso-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    height: 44px;
+}
+.iso-bars span {
+    flex: 1;
+    border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(180deg, #4f46e5, #06b6d4);
+    opacity: 0.85;
+}
+
+.iso-float-stock {
+    right: 6px;
+    top: 4px;
+    width: 198px;
+    padding: 12px 14px;
+    --tz: 72px;
+    transform: translateZ(var(--tz));
+    outline-color: rgba(6, 182, 212, 0.28);
+    animation: float3dSlow 5.2s ease-in-out infinite;
+    animation-delay: -1.8s;
+}
+.iso-float-stock strong {
+    display: block;
+    font-size: 13px;
+    color: #0f172a;
+}
+.iso-float-stock span {
+    font-size: 11.5px;
+    color: #0891b2;
+    font-weight: 600;
+}
+
+.iso-float-pos {
+    right: 26px;
+    bottom: 6px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    --tz: 54px;
+    transform: translateZ(var(--tz));
+    outline-color: rgba(79, 70, 229, 0.25);
+    animation: float3dSlow 5.8s ease-in-out infinite;
+    animation-delay: -3.4s;
+}
+.iso-float-pos strong {
+    display: block;
+    font-size: 12.5px;
+    color: #0f172a;
+}
+.iso-float-pos span {
+    display: block;
+    font-size: 11px;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.hero-points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    font-size: 13.5px;
+    color: #1e293b;
+    font-weight: 500;
+}
+.hero-points li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    outline: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 10px;
+    padding: 8px 11px;
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+}
+
+/* ---------- Card side ---------- */
+
+.login-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    perspective: 1200px;
+}
+
+.login-card-tilt {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    animation: cardRise3d 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.login-card-tilt.full {
+    max-width: 450px;
+}
+
+.login-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 22px;
+    box-shadow:
+        0 24px 56px -14px rgba(15, 23, 42, 0.14),
+        0 14px 36px -10px rgba(79, 70, 229, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    padding: 30px 28px;
+    transform-style: preserve-3d;
+}
+
+.login-card h3 {
+    font-size: 22px;
+    color: #0f172a;
+    transform: translateZ(14px);
+}
+.login-card > .muted { margin: 4px 0 16px; }
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 16px;
+}
+
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 36px; }
+.password-wrap .input-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 12px;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* role context cards */
+.role-cards { display: flex; flex-direction: column; gap: 8px; }
+
+.role-card {
+    display: flex;
+    gap: 12px;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    align-items: flex-start;
+    color: var(--primary);
+    background: rgba(248, 250, 252, 0.85);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+.role-card:hover {
+    transform: translateZ(10px) translateY(-1px);
+    border-color: rgba(79, 70, 229, 0.32);
+    background: #ffffff;
+    box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.22);
+}
+.role-card.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.35);
+}
+.role-card strong { display: block; font-size: 13.5px; color: var(--text); }
+.role-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+.role-card code {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 11px;
+    background: var(--primary-soft);
+    border: 1px solid rgba(79, 70, 229, 0.18);
+    color: var(--primary-dark);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.login-footer-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 960px) {
+    .login-page { grid-template-columns: 1fr; }
+    .login-hero { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-orb,
+    .iso-main,
+    .iso-float-stock,
+    .iso-float-pos,
+    .hero-inner,
+    .login-card-tilt {
+        animation: none !important;
+    }
+    .hero-3d-rig,
+    .hero-logo-3d {
+        transform: none !important;
+        transition: none !important;
+    }
+}
